@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.OpenZ" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">#141418</item>
-        <item name="android:statusBarColor">#252635</item>
-        <item name="android:navigationBarColor">#141418</item>
-        <item name="android:colorAccent">#8C88C8</item>
+    <style name="Theme.OpenZ" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:navigationBarColor">#000000</item>
+        <item name="android:colorAccent">#00D26A</item>
     </style>
 </resources>

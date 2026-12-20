@@ -53,13 +53,6 @@ enum class SortBy(val label: String) {
     DATE("Date")
 }
 
-enum class ThemeMode(val label: String) {
-    SYSTEM("System"),
-    LIGHT("Light"),
-    DARK("Dark"),
-    AMOLED("AMOLED")
-}
-
 enum class ClipboardMode {
     COPY,
     CUT

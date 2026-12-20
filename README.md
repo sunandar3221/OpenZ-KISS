@@ -1,10 +1,11 @@
 # OpenZ KISS
 
-Manajer arsip dan penjelajah berkas Android yang minimalis (**Keep It Simple, Stupid**) dengan **engine 100% pure Rust** (`openz_core`) serta UI tipis **Kotlin + Jetpack Compose**.
+Manajer arsip dan penjelajah berkas Android bergaya **suckless / extreme KISS** (**Keep It Simple, Stupid**) dengan **engine 100% pure Rust** (`openz_core`) dan **UI tunggal pure Android SDK** (tanpa Jetpack Compose, Material 3, maupun ViewModel).
 
 - **Package**: `org.openz.kiss` (bisa terpasang berdampingan dengan OpenZ versi asli)
 - **Engine**: Pure Rust (`zip`, `sevenz-rust2`, `tar`, `flate2`, `bzip2`, `lzma-rs`) lewat JNI
-- **UI**: Kotlin + Jetpack Compose (Material 3: Sistem, Terang, Gelap, AMOLED)
+- **UI**: Pure Android SDK (`Activity` + `ListView` + `Typeface.MONOSPACE`), hitam pekat `#000000`, nol animasi & nol bloat
+- **Runtime Dependency**: Hanya `androidx.core:core` (untuk `FileProvider`)
 - **Build / Test / Rilis**: **Hanya lewat GitHub Actions** (tidak perlu Android SDK maupun toolchain Rust di lokal)
 
 ## Format yang Didukung
@@ -19,10 +20,11 @@ Manajer arsip dan penjelajah berkas Android yang minimalis (**Keep It Simple, St
 | TAR.XZ / TXZ | Ya | Ya | Ya | — |
 | GZ / BZ2 / XZ | Ya | Ya | Engine | — |
 
-## Fitur yang Sengaja Dihapus (KISS)
+## Fitur yang Sengaja Dihapus (Extreme KISS / Suckless)
 
-Agar kode tetap ringkas, cepat, dan mudah dirawat, OpenZ KISS sengaja tidak menyertakan:
+Agar APK super kecil, instan, stabil, dan mudah diaudit, OpenZ KISS sengaja menghapus:
 
+- Jetpack Compose, Material 3, Material Icons, ViewModel, dan layar Settings
 - Shizuku / privileged shell service
 - Penampil dan editor teks bawaan
 - Sistem plugin pihak ketiga berbasis AIDL
@@ -50,6 +52,10 @@ OPENZ_KEYSTORE_PASSWORD
 OPENZ_KEY_ALIAS
 OPENZ_KEY_PASSWORD
 ```
+
+## Riwayat Perubahan
+
+Lihat [CHANGELOG.md](CHANGELOG.md).
 
 ## Lisensi
 
