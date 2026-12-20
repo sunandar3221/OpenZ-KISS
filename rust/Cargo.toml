@@ -1,0 +1,29 @@
+[package]
+name = "openz_core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "openz_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+jni = "0.21"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zip = { version = "2.2", default-features = false, features = ["deflate", "aes-crypto"] }
+tar = "0.4"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+bzip2 = "0.6"
+lzma-rs = "0.3"
+sevenz-rust2 = { version = "0.27", features = ["compress", "aes256"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

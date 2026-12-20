@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "OpenZ"
+rootProject.name = "OpenZ-KISS"
 include(":app")

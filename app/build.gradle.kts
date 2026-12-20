@@ -18,16 +18,20 @@ val releaseStore: String = secret("OPENZ_KEYSTORE_PATH").orEmpty()
 val hasReleaseKey: Boolean = releaseStore.isNotEmpty()
 
 android {
-    namespace = "org.openz"
+    namespace = "org.openz.kiss"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "org.openz"
+        applicationId = "org.openz.kiss"
         minSdk = 26
         targetSdk = 35
-        versionCode = 29
-        versionName = "1.11.0"
+        versionCode = 1
+        versionName = "2.0.0-kiss"
         vectorDrawables.useSupportLibrary = true
+    }
+
+    sourceSets {
+        getByName("main").jniLibs.srcDir("src/main/jniLibs")
     }
 
     signingConfigs {
@@ -46,7 +50,6 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Always produce an installable APK: real key when configured, debug key otherwise.
             signingConfig = if (hasReleaseKey) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
         }
         debug {
@@ -65,7 +68,6 @@ android {
 
     buildFeatures {
         compose = true
-        aidl = true
     }
 
     packaging {
@@ -94,21 +96,8 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.activity:activity-compose:1.9.3")
     implementation("androidx.core:core-ktx:1.13.1")
-    implementation("androidx.documentfile:documentfile:1.0.1")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
-
-    implementation("org.apache.commons:commons-compress:1.27.1")
-    implementation("commons-io:commons-io:2.16.1")
-    implementation("org.tukaani:xz:1.10")
-    implementation("net.lingala.zip4j:zip4j:2.11.5")
-    implementation("com.github.junrar:junrar:7.5.5")
-    // RAR5 is not readable by junrar; libarchive (via JNI) covers it in native code.
-    implementation("me.zhanghai.android.libarchive:library:1.1.4")
-
-    implementation("io.coil-kt:coil-compose:2.7.0")
-    implementation("dev.rikka.shizuku:api:13.1.5")
-    implementation("dev.rikka.shizuku:provider:13.1.5")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
