@@ -193,7 +193,7 @@ pub fn safe_join(dest_dir: &Path, entry_path: &str) -> Result<PathBuf, String> {
     Ok(out)
 }
 
-pub fn copy_with_cancel<R: Read, W: Write>(
+pub fn copy_with_cancel<R: Read + ?Sized, W: Write>(
     reader: &mut R,
     writer: &mut W,
     cancel: &AtomicBool,

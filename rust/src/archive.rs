@@ -166,7 +166,7 @@ fn list_7z(path: &Path, password: Option<&str>) -> Result<Vec<ArchiveEntry>, Arc
             path: raw_path,
             is_dir: entry.is_directory(),
             size: entry.size(),
-            compressed_size: entry.compressed_size(),
+            compressed_size: entry.compressed_size,
             encrypted: false,
         });
     }
@@ -557,10 +557,10 @@ fn create_7z(
     if let Some(pw) = non_empty_pw(password) {
         writer.set_content_methods(vec![
             AesEncoderOptions::new(pw.into()).into(),
-            Lzma2Options::with_preset(preset).into(),
+            Lzma2Options::from_level(preset).into(),
         ]);
     } else {
-        writer.set_content_methods(vec![Lzma2Options::with_preset(preset).into()]);
+        writer.set_content_methods(vec![Lzma2Options::from_level(preset).into()]);
     }
 
     for src in sources {
