@@ -1,48 +1,48 @@
 # OpenZ KISS
 
-Minimal Android archive manager & file browser (**Keep It Simple, Stupid**) powered by a **100% pure-Rust engine** (`openz_core`) and a thin **Kotlin + Jetpack Compose** UI.
+Manajer arsip dan penjelajah berkas Android yang minimalis (**Keep It Simple, Stupid**) dengan **engine 100% pure Rust** (`openz_core`) serta UI tipis **Kotlin + Jetpack Compose**.
 
-- **Package**: `org.openz.kiss` (can be installed alongside the original OpenZ)
-- **Engine**: Pure Rust (`zip`, `sevenz-rust2`, `tar`, `flate2`, `bzip2`, `lzma-rs`) via JNI
-- **UI**: Kotlin + Jetpack Compose (Material 3: System, Light, Dark, AMOLED)
-- **Build / Test / Release**: **GitHub Actions only** (no local Android SDK or Rust toolchain needed)
+- **Package**: `org.openz.kiss` (bisa terpasang berdampingan dengan OpenZ versi asli)
+- **Engine**: Pure Rust (`zip`, `sevenz-rust2`, `tar`, `flate2`, `bzip2`, `lzma-rs`) lewat JNI
+- **UI**: Kotlin + Jetpack Compose (Material 3: Sistem, Terang, Gelap, AMOLED)
+- **Build / Test / Rilis**: **Hanya lewat GitHub Actions** (tidak perlu Android SDK maupun toolchain Rust di lokal)
 
-## Supported Formats
+## Format yang Didukung
 
-| Format | List | Extract | Create | Password |
+| Format | Lihat Isi | Ekstrak | Buat | Kata Sandi |
 | --- | :---: | :---: | :---: | :---: |
-| ZIP (Deflate / AES-256) | Yes | Yes | Yes | Yes |
-| 7Z (LZMA2 / AES-256) | Yes | Yes | Yes | Yes |
-| TAR | Yes | Yes | Yes | — |
-| TAR.GZ / TGZ | Yes | Yes | Yes | — |
-| TAR.BZ2 / TBZ2 | Yes | Yes | Yes | — |
-| TAR.XZ / TXZ | Yes | Yes | Yes | — |
-| GZ / BZ2 / XZ | Yes | Yes | Engine | — |
+| ZIP (Deflate / AES-256) | Ya | Ya | Ya | Ya |
+| 7Z (LZMA2 / AES-256) | Ya | Ya | Ya | Ya |
+| TAR | Ya | Ya | Ya | — |
+| TAR.GZ / TGZ | Ya | Ya | Ya | — |
+| TAR.BZ2 / TBZ2 | Ya | Ya | Ya | — |
+| TAR.XZ / TXZ | Ya | Ya | Ya | — |
+| GZ / BZ2 / XZ | Ya | Ya | Engine | — |
 
-## What Was Removed (KISS)
+## Fitur yang Sengaja Dihapus (KISS)
 
-To keep the codebase small, fast, and easy to maintain, OpenZ KISS intentionally omits:
+Agar kode tetap ringkas, cepat, dan mudah dirawat, OpenZ KISS sengaja tidak menyertakan:
 
 - Shizuku / privileged shell service
-- Built-in text viewer/editor
-- Third-party AIDL plugin system
+- Penampil dan editor teks bawaan
+- Sistem plugin pihak ketiga berbasis AIDL
 - SAF `DocumentsProvider` / `PickerActivity`
-- RAR4 / RAR5 native C/C++ bindings
+- Binding C/C++ native untuk RAR4 / RAR5
 
-## Build & Release
+## Build & Rilis
 
-All builds, tests, and releases run automatically in GitHub Actions (`.github/workflows/android.yml`):
+Seluruh proses build, pengujian, dan rilis berjalan otomatis di GitHub Actions (`.github/workflows/android.yml`):
 
-- **Rust tests**: `cargo test --manifest-path rust/Cargo.toml`
-- **Rust Android libs**: `cargo ndk` builds `arm64-v8a`, `armeabi-v7a`, `x86_64` into `app/src/main/jniLibs/`
-- **Kotlin tests**: `gradle :app:testDebugUnitTest`
-- **APKs**: `app-debug.apk` and `app-release.apk` (R8 minified)
-- **Rolling prerelease**: updated automatically on every push to `main` (`latest`)
-- **Tagged release**: created automatically on tags matching `v*`
+- **Test Rust**: `cargo test --manifest-path rust/Cargo.toml`
+- **Build library Android Rust**: `cargo ndk` membangun `arm64-v8a`, `armeabi-v7a`, dan `x86_64` ke `app/src/main/jniLibs/`
+- **Test Kotlin**: `gradle :app:testDebugUnitTest`
+- **APK**: `app-debug.apk` dan `app-release.apk` (diperkecil dengan R8)
+- **Prerelease bergulir**: diperbarui otomatis setiap push ke `main` (tag `latest`)
+- **Rilis bertag**: dibuat otomatis saat mendorong tag `v*`
 
-### Optional Release Signing
+### Signing Rilis (Opsional)
 
-Add these repository secrets to sign `app-release.apk` with your own keystore:
+Tambahkan secrets berikut di pengaturan repository agar `app-release.apk` ditandatangani dengan keystore milikmu sendiri:
 
 ```
 OPENZ_KEYSTORE_BASE64
@@ -51,6 +51,6 @@ OPENZ_KEY_ALIAS
 OPENZ_KEY_PASSWORD
 ```
 
-## License
+## Lisensi
 
-GNU General Public License v3.0 — see [LICENSE](LICENSE).
+GNU General Public License v3.0 — lihat [LICENSE](LICENSE).
